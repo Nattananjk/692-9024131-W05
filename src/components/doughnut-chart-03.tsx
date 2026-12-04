@@ -48,15 +48,26 @@ export function DoughnutChart03() {
   }, []);
 
   return (
-    <div className="max-h-[340px] flex justify-center">
+    <div className="h-[360px] w-full flex justify-center">
       <Doughnut
         data={chartData}
         options={{
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: "right" },
-            title: { display: true, text: "สัดส่วนรายได้รวมตามค่ายผู้จัดจำหน่าย (Top 6)" },
+            legend: {
+              position: "bottom",
+              labels: {
+                boxWidth: 14,
+                padding: 12,
+                font: { size: 11 },
+              },
+            },
+            title: {
+              display: true,
+              text: "สัดส่วนรายได้รวมตามค่ายผู้จัดจำหน่าย (Top 6)",
+              padding: { bottom: 16 },
+            },
           },
         }}
       />
