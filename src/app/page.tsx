@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useState, useEffect } from "react";
 import { Tag } from "@/types/tags";
@@ -168,12 +169,23 @@ export default function TagsPage() {
               Full-Stack CRUD Application (Next.js + MySQL)
             </p>
           </div>
-          <div className="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-xl text-center">
-            <span className="text-xs uppercase tracking-wider text-blue-100 block">
-              ทั้งหมด
-            </span>
-            <span className="text-2xl font-bold">{tags.length}</span>
-            <span className="text-xs text-blue-100 ml-1">รายการ</span>
+
+          <div className="flex items-center gap-3">
+            {/* ปุ่มกดไปหน้า Dashboard */}
+            <Link
+              href="/dashboard"
+              className="bg-white text-indigo-700 hover:bg-indigo-50 px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition flex items-center gap-2"
+            >
+              📊 ดูกราฟ Dashboard
+            </Link>
+
+            <div className="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-xl text-center">
+              <span className="text-xs uppercase tracking-wider text-blue-100 block">
+                ทั้งหมด
+              </span>
+              <span className="text-2xl font-bold">{tags.length}</span>
+              <span className="text-xs text-blue-100 ml-1">รายการ</span>
+            </div>
           </div>
         </div>
 
